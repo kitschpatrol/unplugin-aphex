@@ -15,10 +15,10 @@ export default defineConfig({
 		}),
 	],
 	server: {
-		hmr: {
+		open: true,
+		ws: {
 			host: 'localhost',
 			protocol: 'wss',
 		},
-		open: true,
 	},
 })

@@ -1,8 +1,8 @@
-import { endExiftool } from '@kitschpatrol/aphex'
+import { endExiftool, mergeDefaultExportOptions } from '@kitschpatrol/aphex'
 import fs from 'node:fs'
 import path from 'node:path'
 import { afterAll, afterEach, describe, expect, it } from 'vitest'
-import { AphexExport } from '../src/api'
+import { AphexExport, resolveOptions } from '../src/api'
 
 const cacheDirectories: string[] = []
 
@@ -27,6 +27,18 @@ afterAll(async () => {
 })
 
 const identifier = '~aphex/Tiny/tiny'
+
+it('uses native rendering for edits and preserves PhotoKit passthrough for originals', () => {
+	const { exportOptions } = mergeDefaultExportOptions(resolveOptions())
+	expect(exportOptions).toMatchObject({
+		engineEdited: 'swift-render',
+		engineEditedAlpha: 'swift-render',
+		engineOriginal: { bmp: 'swift-photokit', dng: 'swift-render', jpeg: 'swift-photokit' },
+		engineOriginalAlpha: 'swift-photokit',
+		fileNameAppendUuidFragment: true,
+		swiftRenderOptions: { preserveAlpha: true },
+	})
+})
 
 describe('isIdentifier', () => {
 	const aphex = new AphexExport()
@@ -85,6 +97,24 @@ describe('exportPhoto', () => {
 			  "width": 1620,
 			}
 		`)
+	})
+
+	it('reports rendered dimensions on export and revalidation with processing disabled', async () => {
+		const aphex = createAphex({
+			cacheDirectory: './node_modules/.cache/aphex-test-render',
+			exportOptions: { swiftRenderOptions: { format: 'jpeg', maxWidth: 300 } },
+			processOptions: 'disabled',
+			returnMetadata: true,
+		})
+		await aphex.initialize()
+		const result = await aphex.exportPhoto(identifier)
+		expect(result).toEqual({
+			format: 'jpeg',
+			height: 200,
+			src: 'tiny-294e4ad3.jpeg',
+			width: 300,
+		})
+		expect(await aphex.exportPhoto(identifier)).toEqual(result)
 	})
 })
 

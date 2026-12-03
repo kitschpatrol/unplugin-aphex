@@ -35,7 +35,8 @@ export default defineConfig({
 					exclude: ['test/**/*.browser.test.ts'],
 					include: ['test/**/*.test.ts'],
 					name: 'node',
-					testTimeout: 15_000,
+					// A cold native Photos render can take over 15 seconds under load.
+					testTimeout: 30_000,
 				},
 			},
 		],

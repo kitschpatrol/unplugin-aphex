@@ -2,12 +2,15 @@ import type { ImageMimeType, ExportOptions as ResolvedAphexOptions } from '@kits
 import {
 	endExiftool,
 	exportPhoto,
+	IMAGE_MIME_TYPES,
 	interactiveSessionStart,
 	interactiveSessionStop,
 	mergeDefaultExportOptions,
 	setLogger,
 } from '@kitschpatrol/aphex'
+import { imageSizeFromFile } from 'image-size/fromFile'
 import { getChildLogger, log, setDefaultLogOptions } from 'lognow'
+import { lookup } from 'mrmime'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import pLimit from 'p-limit'
@@ -30,6 +33,16 @@ type PersistentCache = Record<string, PersistentCacheEntry>
 const CACHE_FILE_NAME = '.aphex-plugin-cache.json'
 const IDENTIFIER_REGEX = /^~aphex\/.+/v
 const CLEAN_IDENTIFIER_REGEX = /^~aphex\/+/v
+// Formats that Aphex can produce when rendering or resizing a photo.
+const RESIZABLE_FORMATS = new Set<ImageMimeType>([
+	'avif',
+	'heic',
+	'heif',
+	'jpeg',
+	'png',
+	'tiff',
+	'webp',
+])
 
 export class AphexExport {
 	/** Regular expression matching the `~aphex/...` identifier prefix. */
@@ -75,16 +88,14 @@ export class AphexExport {
 
 		this.aphexOptions = mergeDefaultExportOptions({
 			exportOptions: this.pluginOptions.exportOptions,
+			// A build should only write metadata to the exported copy.
+			metadataOptions: { syncToEdited: false, validate: this.pluginOptions.validateMetadata },
 			processOptions: this.pluginOptions.processOptions,
+			syncOptions: {
+				deleteOthers: false,
+				forceUpdate: this.pluginOptions.cacheMode === 'disabled',
+			},
 		})
-
-		// Apply proxied options...
-		assertEnabled(this.aphexOptions.metadataOptions, 'metadataOptions')
-		this.aphexOptions.metadataOptions.validate = this.pluginOptions.validateMetadata
-
-		assertEnabled(this.aphexOptions.syncOptions, 'syncOptions')
-		this.aphexOptions.syncOptions.deleteOthers = false // Always disable, dangerous
-		this.aphexOptions.syncOptions.forceUpdate = this.pluginOptions.cacheMode === 'disabled'
 
 		setDefaultLogOptions({
 			name: 'unplugin-aphex',
@@ -303,22 +314,20 @@ export class AphexExport {
 
 		if (this.pluginOptions.returnMetadata) {
 			const processedOutput = result.results.processResult?.output
-			const format =
-				processedOutput?.mime ?? (path.extname(result.path).toLowerCase().slice(1) as ImageMimeType)
-			const height =
-				processedOutput?.dimensionsPixels.height ??
-				result.photoInfo.edited?.height ??
-				result.photoInfo.original.height
-			const width =
-				processedOutput?.dimensionsPixels.width ??
-				result.photoInfo.edited?.width ??
-				result.photoInfo.original.width
+			const format = processedOutput?.mime ?? formatFromPath(result.path)
+			// A resized render or an up-to-date export may have no process result.
+			// Other formats (including RAW) retain their library dimensions.
+			const dimensions =
+				processedOutput?.dimensionsPixels ??
+				(RESIZABLE_FORMATS.has(format)
+					? await imageSizeFromFile(result.path)
+					: (result.photoInfo.edited ?? result.photoInfo.original))
 
 			return {
 				format,
-				height,
+				height: dimensions.height,
 				src: relativePath,
-				width,
+				width: dimensions.width,
 			}
 		}
 
@@ -386,10 +395,13 @@ export class AphexExport {
 	}
 }
 
-function assertEnabled<T>(option: T, optionName: string): asserts option is Exclude<T, 'disabled'> {
-	if (option === 'disabled') {
-		throw new Error(
-			`unplugin-aphex requires \`${optionName}\` to be enabled; set \`exportOptions.${optionName}\` to a configuration object instead of 'disabled'.`,
-		)
+function formatFromPath(filePath: string): ImageMimeType {
+	const extension = path.extname(filePath).toLowerCase().slice(1)
+	const mime = lookup(filePath)
+	const format = IMAGE_MIME_TYPES.find((type) => type === extension || `image/${type}` === mime)
+	if (format === undefined) {
+		throw new Error(`Unknown image format for Aphex export "${filePath}"`)
 	}
+
+	return format
 }

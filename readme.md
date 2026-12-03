@@ -41,7 +41,7 @@ import photo from '~aphex/some-photos-album/img_1922.jpeg'
 console.log(photo) // '/node_modules/.cache/aphex/img_1922-a1b2c3d4.jpeg'
 ```
 
-Running against a cold cache can be _extremely_ slow and can require foreground UI focus, because certain image export strategies have to manipulate the Photos.app GUI directly. (This is for [regrettable but valid reasons](https://github.com/RhetTbull/osxphotos/discussions/1522).)
+Aphex 0.2 uses `swift-render` for edited photos and for unedited RAW, PNG, PSD, and TIFF originals that have no transparency. The default PNG render preserves transparency in edited photos. PhotoKit copies the remaining originals, including JPEGs and images with transparency. If a native render fails, Aphex automatically retries through the Photos.app export dialog, which brings Photos.app to the foreground. This fallback is built into Aphex 0.2.0. [Aphex export engines](https://github.com/kitschpatrol/aphex#export-engines)
 
 This readme only covers the basics of using the build plugin; please see the [Aphex project readme](https://github.com/kitschpatrol/aphex) for more details on the underlying functionality and export options.
 
@@ -58,14 +58,14 @@ This readme only covers the basics of using the build plugin; please see the [Ap
 
 Photos.app must be installed. Currently, only an `arm64` (Apple Silicon) build of the requisite native binary is provided by the bundled Aphex library.
 
-Various image processing features (format conversion, resizing, compression, perceptual diffing, etc.) rely on external binaries installed via [Homebrew](https://brew.sh). See the [Aphex readme](https://github.com/kitschpatrol/aphex) for which tool powers which feature. The brew line below installs every optional binary the plugin might invoke; install only the ones you need for the formats and operations you actually use.
+Aphex uses ImageMagick to check originals for transparency, including when `processOptions` is `'disabled'`. The other Homebrew tools are used for post-processing and depend on the formats and operations you choose. [Aphex tool requirements](https://github.com/kitschpatrol/aphex#library-installation)
 
 ### Installation
 
 #### 1. Install the plugin package
 
 ```bash
-# Optional: image-processing tools. Install only what you need.
+# Install ImageMagick and the tools for your processing options.
 brew install libavif mozjpeg imagemagick webp dssim ffmpeg guetzli oxipng
 
 npm i -D @kitschpatrol/unplugin-aphex
@@ -256,6 +256,23 @@ Any module imports prefixed with `~aphex/` will be exported from Photos.app, pro
 | `validateMetadata`     | `boolean`                                 | `false`                         | Require certain (currently non-configurable) metadata fields to be present in the source files.                                                                                                                   |
 | `verbose`              | `boolean`                                 | `false`                         | Log per-export timing and cache decisions.                                                                                                                                                                        |
 
+### Render settings
+
+Set `exportOptions.swiftRenderOptions` to choose a render format, color profile, size limit, or background color. These settings apply to photos handled by `swift-render`. To render **every import** as a PNG up to 1200 pixels wide, including originals that PhotoKit would normally copy, use the following options.
+
+```ts
+Aphex({
+  exportOptions: {
+    engineOriginal: 'swift-render',
+    engineOriginalAlpha: 'swift-render',
+    swiftRenderOptions: { format: 'png', maxWidth: 1200 },
+  },
+  processOptions: 'disabled',
+})
+```
+
+`processOptions: 'disabled'` keeps the file produced by the renderer. With processing enabled, Aphex can resize or convert that file again.
+
 ### Metadata mode
 
 When `returnMetadata` is `true`, imports resolve to an object instead of a path:
@@ -278,6 +295,8 @@ This is useful for templating, srcset generation, or piping image dimensions int
 
 Alongside the exported images, a `.aphex-plugin-cache.json` file is written into `cacheDirectory`. It tracks which identifiers have been resolved to which files so subsequent runs can skip re-exporting unchanged assets. It's safe to delete (the plugin will rebuild it on the next run) and should not be checked into version control — keep `cacheDirectory` ignored in `.gitignore`.
 
+With the default `cacheMode: 'enabled'`, the first build after upgrading from Aphex 0.1 re-exports referenced images with the new settings. This mode also retries a render on the next request if the GUI fallback could only approximate the requested output. If you use `'aggressive'`, run one build with `'enabled'` to refresh existing exports.
+
 ## Maintainers
 
 [kitschpatrol](https://github.com/kitschpatrol)
@@ -298,9 +317,7 @@ This repository uses [ksc](https://github.com/kitschpatrol/shared-config) to han
 
 This is an unofficial library and is not affiliated with or blessed by Apple Inc.
 
-The underlying library's core export commands maintain a "read-only" relationship with your library.
-
-None of the code paths should modify the contents of your Photos.app library. But regardless, strange things can happen — please back up your Photos.app library before using this tool.
+The plugin disables Aphex's `metadataOptions.syncToEdited` so metadata writes go only to exported files. Please back up your Photos.app library before using this tool.
 
 This tool has _not_ been tested with iCloud-based Photos libraries.
 

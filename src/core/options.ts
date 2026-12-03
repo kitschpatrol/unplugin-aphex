@@ -24,7 +24,8 @@ export type Options = {
 	 */
 	cacheMode?: 'aggressive' | 'disabled' | 'enabled'
 	/**
-	 * Export options. Sensible defaults provided if undefined.
+	 * Aphex selects the export engine for each photo. Set `swiftRenderOptions` to
+	 * change the format, size, or color profile of photos it renders.
 	 */
 	exportOptions?: PartialDeep<ExportOptions['exportOptions']>
 	/**
@@ -90,13 +91,13 @@ export type ResolvedOptions = Simplify<
 export const DEFAULT_OPTIONS: ResolvedOptions = {
 	cacheDirectory: './node_modules/.cache/aphex',
 	cacheMode: 'enabled',
-	// GUI export is just so slow in this context, we only
-	// use it if explicitly requested by the user...
 	exportOptions: {
-		engineEdited: 'swift-photokit',
-		engineEditedAlpha: 'swift-photokit',
-		engineOriginal: 'swift-photokit',
-		engineOriginalAlpha: 'swift-photokit',
+		// Aphex's default engine map omits these original formats.
+		engineOriginal: {
+			bmp: 'swift-photokit',
+			'svg+xml': 'swift-photokit',
+			tga: 'swift-photokit',
+		},
 		fileNameAppendUuidFragment: true,
 	},
 	interactiveSession: false,

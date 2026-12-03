@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [0.3.0] - 2026-12-03
+
+### Added
+
+- Configure the native renderer’s output format, color profile, size limits, and background color through `exportOptions.swiftRenderOptions`.
+
+### Changed
+
+- Use Aphex `^0.2.0` to render edited photos and opaque RAW, PNG, PSD, and TIFF originals with `swift-render`. The default PNG render preserves transparency in edits. PhotoKit copies other originals, and failed native renders retry through the Photos.app export dialog.
+- **Breaking:** Require ImageMagick to check originals for transparency, including when `processOptions` is `'disabled'`.
+- Re-export referenced images on the first build after upgrading from Aphex 0.1 in the default cache mode. Retry native rendering on the next request if the Photos.app fallback could only approximate the requested output.
+
+### Fixed
+
+- Report actual exported dimensions for resizable formats in `returnMetadata` mode, including when processing is disabled or an existing export is revalidated.
+- Normalize export format names in `returnMetadata` mode, such as `jpg` to `jpeg`, and report an explicit error for unrecognized formats.
+- Restrict build-time metadata writes to exported copies by disabling Aphex’s `syncToEdited` option.
+
+### Documentation
+
+- Explain how to configure native rendering and install the Homebrew tools each operation needs. Add an example that resizes every import and upgrade instructions for refreshing aggressive caches.
+- Refresh the contributing guide’s pull request guidance and document chagent’s role in maintaining the changelog.
+
+### Maintenance
+
+- Update lognow to `^0.8.10` and declare `image-size` and `mrmime` as runtime dependencies for export metadata.
+- Adopt chagent `^0.9.0` to generate the package changelog during release preparation, backfill earlier releases, and exclude the generated file from lint and spelling checks.
+- Refresh development dependencies and pnpm 12.25.1, including shared-config 8.15, Farm 2, and bundler, build, and test tooling. Update pnpm’s release-age exemptions.
+- Refresh GitHub Actions for CI setup, release notes and publication, repository metadata sync, and dependency-update pull requests.
+- Add tests for default engine selection and rendered dimensions on export and revalidation. Increase the Node.js test timeout to 30 seconds for cold renders.
+
 ## [0.2.5] - 2026-11-02
 
 ### Fixed
@@ -147,3 +180,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.2.3]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.2...v0.2.3
 [0.2.4]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.3...v0.2.4
 [0.2.5]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.4...v0.2.5
+[0.3.0]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.5...v0.3.0

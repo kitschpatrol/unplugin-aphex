@@ -1,14 +1,6 @@
-allowBuilds:
-  core-js: false
-  esbuild: true
-  unrs-resolver: true
 ignoreWorkspaceRootCheck: true
 minimumReleaseAgeExclude:
   - '@kitschpatrol/aphex@0.3.0'
-  - '@kitschpatrol/chagent@0.9.0'
-  - '@kitschpatrol/safe-stable-stringify@3.0.1-fork.1'
-  - lognow@0.8.10
-  - poptab@1.2.4
 packages:
   - '.'
   - playground
@@ -20,6 +12,12 @@ peerDependencyRules:
     eslint-plugin-jsx-a11y@6>eslint: ^10.0.0
 permissions:
   '@kitschpatrol/shared-config':
+    skills: true
+  core-js:
+    build: true
+  esbuild:
+    build: true
+  tsdown:
     skills: true
 publicHoistPattern:
   - '@kitschpatrol/repo-config'

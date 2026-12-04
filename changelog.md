@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [0.4.0] - 2026-12-04
+
+### Changed
+
+- **Breaking:** Use Aphex `^0.3.0` and remove the automatic Photos.app export fallback. A failed native render now stops the build with an error that names the photo.
+
+### Documentation
+
+- Correct the Homebrew install command by removing `guetzli` and clarifying that the command installs ImageMagick and all optional processing tools.
+- Document how native render failures surface in builds and remove the cache guidance for retrying approximate Photos.app exports.
+
+### Maintenance
+
+- Update the Rolldown, Rollup, and tsdown development dependencies.
+- Update to pnpm 12.26.0. Move dependency build approvals to workspace `permissions`, enable tsdown skills, and limit release-age exemptions to Aphex 0.3.0.
+- Update the GitHub Actions that sync repository metadata and open dependency update pull requests.
+
 ## [0.3.0] - 2026-12-03
 
 ### Added
@@ -181,3 +198,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [0.2.4]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.3...v0.2.4
 [0.2.5]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.4...v0.2.5
 [0.3.0]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.5...v0.3.0
+[0.4.0]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.3.0...v0.4.0

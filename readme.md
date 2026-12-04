@@ -65,8 +65,8 @@ Aphex uses ImageMagick to check originals for transparency, including when `proc
 #### 1. Install the plugin package
 
 ```bash
-# Install ImageMagick and the tools for your processing options.
-brew install libavif mozjpeg imagemagick webp dssim ffmpeg guetzli oxipng
+# Install ImageMagick and every tool the processing options can use.
+brew install imagemagick oxipng webp libavif mozjpeg dssim ffmpeg
 
 npm i -D @kitschpatrol/unplugin-aphex
 ```

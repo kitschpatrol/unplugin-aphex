@@ -73,7 +73,7 @@
 		"test": "vitest run"
 	},
 	"dependencies": {
-		"@kitschpatrol/aphex": "^0.2.0",
+		"@kitschpatrol/aphex": "^0.3.0",
 		"@types/node": "~24.13.6",
 		"defu": "^6.1.7",
 		"image-size": "^2.3.0",

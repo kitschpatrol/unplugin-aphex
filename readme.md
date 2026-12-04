@@ -41,7 +41,7 @@ import photo from '~aphex/some-photos-album/img_1922.jpeg'
 console.log(photo) // '/node_modules/.cache/aphex/img_1922-a1b2c3d4.jpeg'
 ```
 
-Aphex 0.2 uses `swift-render` for edited photos and for unedited RAW, PNG, PSD, and TIFF originals that have no transparency. The default PNG render preserves transparency in edited photos. PhotoKit copies the remaining originals, including JPEGs and images with transparency. If a native render fails, Aphex automatically retries through the Photos.app export dialog, which brings Photos.app to the foreground. This fallback is built into Aphex 0.2.0. [Aphex export engines](https://github.com/kitschpatrol/aphex#export-engines)
+Aphex uses `swift-render` for edited photos and for unedited RAW, PNG, PSD, and TIFF originals that have no transparency. The default PNG render preserves transparency in edited photos. PhotoKit copies the remaining originals, including JPEGs and images with transparency. If a render fails, the build fails with an error that names the photo, rather than retrying through the Photos.app export dialog. [Aphex export engines](https://github.com/kitschpatrol/aphex#export-engines)
 
 This readme only covers the basics of using the build plugin; please see the [Aphex project readme](https://github.com/kitschpatrol/aphex) for more details on the underlying functionality and export options.
 
@@ -295,7 +295,7 @@ This is useful for templating, srcset generation, or piping image dimensions int
 
 Alongside the exported images, a `.aphex-plugin-cache.json` file is written into `cacheDirectory`. It tracks which identifiers have been resolved to which files so subsequent runs can skip re-exporting unchanged assets. It's safe to delete (the plugin will rebuild it on the next run) and should not be checked into version control — keep `cacheDirectory` ignored in `.gitignore`.
 
-With the default `cacheMode: 'enabled'`, the first build after upgrading from Aphex 0.1 re-exports referenced images with the new settings. This mode also retries a render on the next request if the GUI fallback could only approximate the requested output. If you use `'aggressive'`, run one build with `'enabled'` to refresh existing exports.
+With the default `cacheMode: 'enabled'`, the first build after upgrading from Aphex 0.1 re-exports referenced images with the new settings. If you use `'aggressive'`, run one build with `'enabled'` to refresh existing exports.
 
 ## Maintainers
 

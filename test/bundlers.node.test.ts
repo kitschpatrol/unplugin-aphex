@@ -2,13 +2,18 @@ import { createRsbuild } from '@rsbuild/core'
 import { build as esbuildBuild } from 'esbuild'
 import fs from 'node:fs'
 import path from 'node:path'
+import { promisify } from 'node:util'
 import { runInNewContext } from 'node:vm'
 import { rollup } from 'rollup'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { webpack } from 'webpack'
 import type { AphexImageResultMetadata, Options } from '../src/api.ts'
 import esbuildPlugin from '../src/esbuild.ts'
 import rollupPlugin from '../src/rollup.ts'
 import rsbuildPlugin from '../src/rsbuild.ts'
+import webpackPlugin from '../src/webpack.ts'
+
+const PNG_REGEX = /\.png$/v
 
 // Seeding the cache avoids Photos.app, because 'aggressive' mode never re-validates a hit.
 const testDirectory = path.resolve('node_modules/.cache/aphex-test-bundlers')
@@ -71,6 +76,22 @@ const bundlers: Record<string, Bundle> = {
 		await close()
 		return fs.readFileSync(path.join(outputDirectory, 'index.js'), 'utf8')
 	},
+	async webpack(options) {
+		const compiler = webpack({
+			entry: entryPath,
+			mode: 'none',
+			module: { rules: [{ test: PNG_REGEX, type: 'asset/inline' }] },
+			output: { filename: 'index.js', path: outputDirectory },
+			plugins: [webpackPlugin(options)],
+		})
+		const stats = await promisify(compiler.run.bind(compiler))()
+		await promisify(compiler.close.bind(compiler))()
+		if (stats?.hasErrors()) {
+			throw new Error(stats.toString('errors-only'))
+		}
+
+		return fs.readFileSync(path.join(outputDirectory, 'index.js'), 'utf8')
+	},
 }
 
 /** Runs a bundle and returns the photo that its entry assigns to a global. */
@@ -81,9 +102,14 @@ function evaluate(code = ''): unknown {
 }
 
 function seedCache(result: AphexImageResultMetadata | string) {
+	// Load the tested photo last, because webpack resolves imports while the cache loads
+	const otherPhotos = Array.from({ length: 200 }, (_, index) => [
+		`~aphex/Other/${index}`,
+		{ result: 'tiny.png' },
+	])
 	fs.writeFileSync(
 		path.join(cacheDirectory, '.aphex-plugin-cache.json'),
-		JSON.stringify({ [identifier]: { result } }),
+		JSON.stringify({ ...Object.fromEntries(otherPhotos), [identifier]: { result } }),
 	)
 }
 
@@ -101,7 +127,7 @@ describe.each(Object.entries(bundlers))('%s', (_, bundle) => {
 	it('imports the exported image as a file', async () => {
 		seedCache('tiny.png')
 		const photo = evaluate(await bundle({ cacheDirectory, cacheMode: 'aggressive' }))
-		// Rsbuild embeds small images as data URLs
+		// Rsbuild and webpack embed images as data URLs
 		expect(String(photo).replace('data:image/png;base64,', '')).toBe(imageBase64)
 	})
 

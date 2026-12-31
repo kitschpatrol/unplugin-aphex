@@ -55,6 +55,9 @@ export class AphexExport {
 	// Concurrency limiter for exports
 	private readonly exportLimit: ReturnType<typeof pLimit>
 
+	// Pending or finished `initialize` call, which exports wait for
+	private initialization: Promise<void> | undefined
+
 	// Just for cleanup, aphex does its own cache monitoring / difference detection
 	private readonly pathsSeen: Set<string> = new Set<string>()
 
@@ -143,6 +146,9 @@ export class AphexExport {
 	 * deduplicated; throughput is capped by `maxConcurrentExports`.
 	 */
 	public async exportPhoto(identifier: string): Promise<AphexImageResultMetadata | string> {
+		// The `buildStart` hook may still be running when webpack resolves imports
+		await this.initialization
+
 		// On unsupported platforms we can't talk to Photos.app, so always try
 		// the cache first regardless of mode and refuse on a miss.
 		// Aggressive mode also short-circuits on cache hits for performance.
@@ -209,20 +215,12 @@ export class AphexExport {
 
 	/**
 	 * Prepare the export pipeline: ensure the cache directory exists and load any
-	 * persisted cache entries from previous runs. Must be awaited before the
-	 * first `exportPhoto` call.
+	 * persisted cache entries from previous runs. Must be called before the first
+	 * `exportPhoto` call, which waits for it to finish.
 	 */
 	public async initialize(): Promise<void> {
-		if (this.platformSupported && this.pluginOptions.interactiveSession) {
-			log.debug('Initializing interactive session...')
-			await interactiveSessionStart()
-		}
-
-		await fs.mkdir(this.pluginOptions.cacheDirectory, { recursive: true })
-
-		// Load persistent cache from disk
-		await this.loadPersistentCache()
-		log.debug(`Initialized with cache at "${this.pluginOptions.cacheDirectory}"`)
+		this.initialization = this.doInitialize()
+		await this.initialization
 	}
 
 	/** Type-narrowing check for whether a value is a `~aphex/...` identifier. */
@@ -332,6 +330,19 @@ export class AphexExport {
 		}
 
 		return relativePath
+	}
+
+	private async doInitialize(): Promise<void> {
+		if (this.platformSupported && this.pluginOptions.interactiveSession) {
+			log.debug('Initializing interactive session...')
+			await interactiveSessionStart()
+		}
+
+		await fs.mkdir(this.pluginOptions.cacheDirectory, { recursive: true })
+
+		// Load persistent cache from disk
+		await this.loadPersistentCache()
+		log.debug(`Initialized with cache at "${this.pluginOptions.cacheDirectory}"`)
 	}
 
 	private async fileExists(filePath: string): Promise<boolean> {

@@ -23,6 +23,7 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 ### Fixed
 
 - Fix esbuild builds failing to load exported images.
+- Fix webpack builds ignoring cached photos when resolving imports before the cache finishes loading.
 
 ### Maintenance
 

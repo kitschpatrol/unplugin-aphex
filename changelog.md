@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [Unreleased]
+
+### Added
+
+- Add entry points for Rsbuild 1 and 2, Astro 4 through 7, and Bun.
+- Support Rollup 5.
+
+### Changed
+
+- **Breaking:** Return the plugin function directly when a bundler entry point is loaded with `require()`. Remove `.default` from those calls.
+- **Breaking:** Require TypeScript 5.6 or later for the bundler entry points' type declarations.
+- **Breaking:** Limit package exports to the public entry points and `package.json`. Deep imports such as `@kitschpatrol/unplugin-aphex/dist/vite.js` no longer resolve.
+
+### Fixed
+
+- Fix esbuild builds failing to load exported images.
+
+### Maintenance
+
+- Update runtime dependencies, including Aphex `^0.3.1` and Unplugin `^3.8.0`.
+
 ## [0.4.0] - 2026-12-04
 
 ### Changed
@@ -199,3 +220,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [0.2.5]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.4...v0.2.5
 [0.3.0]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.5...v0.3.0
 [0.4.0]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.3.0...v0.4.0
+[Unreleased]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.4.0...HEAD

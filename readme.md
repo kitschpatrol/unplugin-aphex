@@ -166,6 +166,21 @@ export default {
 <br></details>
 
 <details>
+<summary>Rsbuild</summary><br>
+
+```ts
+// Your rsbuild.config.ts
+import Aphex from '@kitschpatrol/unplugin-aphex/rsbuild'
+import { defineConfig } from '@rsbuild/core'
+
+export default defineConfig({
+  plugins: [Aphex()],
+})
+```
+
+<br></details>
+
+<details>
 <summary>Farm</summary><br>
 
 ```ts
@@ -176,6 +191,38 @@ export default {
   plugins: [Aphex()],
 }
 ```
+
+<br></details>
+
+<details>
+<summary>Bun</summary><br>
+
+```ts
+import Aphex from '@kitschpatrol/unplugin-aphex/bun'
+
+await Bun.build({
+  entrypoints: ['src/main.ts'],
+  outdir: 'dist',
+  plugins: [Aphex()],
+})
+```
+
+<br></details>
+
+<details>
+<summary>Astro</summary><br>
+
+```ts
+// Your astro.config.ts
+import Aphex from '@kitschpatrol/unplugin-aphex/astro'
+import { defineConfig } from 'astro/config'
+
+export default defineConfig({
+  integrations: [Aphex()],
+})
+```
+
+Astro turns each imported photo into its own image metadata object, ready for the `<Image />` component. Leave `returnMetadata` disabled.
 
 <br></details>
 

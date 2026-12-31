@@ -10,11 +10,15 @@
 		"vite",
 		"webpack",
 		"rspack",
+		"rsbuild",
 		"rollup",
 		"rolldown",
 		"esbuild",
 		"farm",
+		"bun",
 		"nuxt",
+		"astro",
+		"withastro",
 		"transform",
 		"npm-package"
 	],
@@ -36,6 +40,8 @@
 		".": "./dist/index.js",
 		"./*": "./*",
 		"./api": "./dist/api.js",
+		"./astro": "./dist/astro.js",
+		"./bun": "./dist/bun.js",
 		"./client": {
 			"types": "./dist/client.d.ts"
 		},
@@ -44,6 +50,7 @@
 		"./nuxt": "./dist/nuxt.js",
 		"./rolldown": "./dist/rolldown.js",
 		"./rollup": "./dist/rollup.js",
+		"./rsbuild": "./dist/rsbuild.js",
 		"./rspack": "./dist/rspack.js",
 		"./vite": "./dist/vite.js",
 		"./webpack": "./dist/webpack.js"
@@ -90,8 +97,10 @@
 		"@kitschpatrol/shared-config": "^8.16.0",
 		"@nuxt/kit": "^4.7.1",
 		"@nuxt/schema": "^4.7.1",
+		"@rsbuild/core": "^2.4.0",
 		"@rspack/core": "^2.4.0",
 		"@vitest/browser-playwright": "^5.1.2",
+		"astro": "^7.5.5",
 		"bumpp": "^12.3.0",
 		"esbuild": "*",
 		"playwright": "^1.66.1",
@@ -109,7 +118,9 @@
 		"@farmfe/core": ">=1",
 		"@nuxt/kit": "^3 || ^4",
 		"@nuxt/schema": "^3 || ^4",
+		"@rsbuild/core": "^1.0.1 || ^2",
 		"@rspack/core": "^1 || ^2",
+		"astro": "^4 || ^5 || ^6 || ^7",
 		"esbuild": "*",
 		"rolldown": ">=1.0.0-rc.1",
 		"rollup": "^3 || ^4 || ^5",
@@ -126,7 +137,13 @@
 		"@nuxt/schema": {
 			"optional": true
 		},
+		"@rsbuild/core": {
+			"optional": true
+		},
 		"@rspack/core": {
+			"optional": true
+		},
+		"astro": {
 			"optional": true
 		},
 		"esbuild": {

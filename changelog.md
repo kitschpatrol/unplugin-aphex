@@ -24,10 +24,11 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 
 - Fix esbuild builds failing to load exported images.
 - Fix webpack builds ignoring cached photos when resolving imports before the cache finishes loading.
+- Fix builds never exiting when `interactiveSession` is enabled in bundlers other than Vite, Rollup, and Rolldown.
 
 ### Maintenance
 
-- Update runtime dependencies, including Aphex `^0.3.1` and Unplugin `^3.8.0`.
+- Update runtime dependencies, including Aphex `^0.3.2` and Unplugin `^3.8.0`.
 
 ## [0.4.0] - 2026-12-04
 

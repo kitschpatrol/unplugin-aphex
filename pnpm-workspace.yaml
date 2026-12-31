@@ -3,7 +3,7 @@ allowBuilds:
   esbuild: true
 ignoreWorkspaceRootCheck: true
 minimumReleaseAgeExclude:
-  - '@kitschpatrol/aphex@0.3.1'
+  - '@kitschpatrol/aphex@0.3.2'
 overrides:
   # Farm 2 declares Vite 5 but never imports it. Remove when Farm drops or updates the dependency.
   '@farmfe/core@2>vite@5': '-'

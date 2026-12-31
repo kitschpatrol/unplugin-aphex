@@ -97,7 +97,7 @@
 		"playwright": "^1.66.1",
 		"poptab": "^1.2.4",
 		"rolldown": "^1.6.0",
-		"rollup": "^4.71.1",
+		"rollup": "^5.2.1",
 		"shx": "^0.4.0",
 		"tsdown": "^0.23.13",
 		"typescript": "~6.0.3",
@@ -112,7 +112,7 @@
 		"@rspack/core": "^1 || ^2",
 		"esbuild": "*",
 		"rolldown": ">=1.0.0-rc.1",
-		"rollup": "^3 || ^4",
+		"rollup": "^3 || ^4 || ^5",
 		"vite": ">=3",
 		"webpack": "^4 || ^5"
 	},

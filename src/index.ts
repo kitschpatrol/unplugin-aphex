@@ -48,10 +48,14 @@ export const unpluginFactory: UnpluginFactory<Options | undefined> = (options, m
 			},
 		},
 		load: {
-			filter: {
-				id: new RegExp(`^${VIRTUAL_PREFIX}`, 'v'),
-			},
+			// Rollup 5 never matches filters against virtual modules, so the handler
+			// checks the ID itself. Elsewhere, the filter keeps images away from the hook.
+			filter: meta.framework === 'rollup' ? {} : { id: new RegExp(`^${VIRTUAL_PREFIX}`, 'v') },
 			handler(id) {
+				if (!id.startsWith(VIRTUAL_PREFIX)) {
+					return
+				}
+
 				const identifier = id.slice(VIRTUAL_PREFIX.length)
 				const result = aphexExport.getCachedResult(identifier)
 				if (result === undefined || typeof result === 'string') {

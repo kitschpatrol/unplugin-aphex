@@ -53,4 +53,4 @@ jobs:
 
       # The other tests need a Photos.app library
       - name: Test
-        run: pnpm vitest run --project node test/esbuild.node.test.ts
+        run: pnpm vitest run --project node test/bundlers.node.test.ts

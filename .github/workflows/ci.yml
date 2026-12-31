@@ -50,6 +50,7 @@ jobs:
 
       - name: Lint
         run: pnpm run lint
-      # Tricky in the VM...
-      # - name: Test
-      #   run: pnpm run test
+
+      # The other tests need a Photos.app library
+      - name: Test
+        run: pnpm vitest run --project node test/esbuild.node.test.ts

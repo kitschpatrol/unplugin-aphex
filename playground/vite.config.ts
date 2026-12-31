@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import Inspect from 'vite-plugin-inspect'
 import Mkcert from 'vite-plugin-mkcert'
-import Aphex from '../src/vite'
+import Aphex from '../src/vite.ts'
 
 export default defineConfig({
 	plugins: [

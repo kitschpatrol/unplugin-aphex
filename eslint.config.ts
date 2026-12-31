@@ -9,6 +9,16 @@ export default eslintConfig(
 		},
 		ts: {
 			overrides: {
+				// Vite's native config loader and Node.js can't load extensionless imports
+				'import/extensions': [
+					'error',
+					'ignorePackages',
+					{
+						checkTypeImports: true,
+						fix: true,
+						pathGroupOverrides: [{ action: 'ignore', pattern: '~aphex/**' }],
+					},
+				],
 				'new-cap': 'off',
 			},
 		},

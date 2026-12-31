@@ -5,7 +5,7 @@
  */
 
 import { createVitePlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unpluginFactory } from './index.ts'
 
 /**
  * Vite plugin

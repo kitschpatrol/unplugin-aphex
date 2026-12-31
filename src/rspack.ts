@@ -5,7 +5,7 @@
  */
 
 import { createRspackPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unpluginFactory } from './index.ts'
 
 /**
  * Rspack plugin

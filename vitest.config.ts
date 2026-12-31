@@ -1,6 +1,6 @@
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
-import aphexPlugin from './src/vite'
+import aphexPlugin from './src/vite.ts'
 
 export default defineConfig({
 	test: {

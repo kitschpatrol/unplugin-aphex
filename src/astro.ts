@@ -8,8 +8,8 @@
  */
 
 import type { AstroIntegration } from 'astro'
-import type { Options } from './core/options'
-import vite from './vite'
+import type { Options } from './core/options.ts'
+import vite from './vite.ts'
 
 /**
  * Astro integration

@@ -2,7 +2,7 @@ import { endExiftool, mergeDefaultExportOptions } from '@kitschpatrol/aphex'
 import fs from 'node:fs'
 import path from 'node:path'
 import { afterAll, afterEach, describe, expect, it } from 'vitest'
-import { AphexExport, resolveOptions } from '../src/api'
+import { AphexExport, resolveOptions } from '../src/api.ts'
 
 const cacheDirectories: string[] = []
 

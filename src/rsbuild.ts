@@ -5,7 +5,7 @@
  */
 
 import { createRsbuildPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unpluginFactory } from './index.ts'
 
 /**
  * Rsbuild plugin

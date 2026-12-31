@@ -5,7 +5,7 @@
  */
 
 import { createRolldownPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unpluginFactory } from './index.ts'
 
 /**
  * Rolldown plugin

@@ -5,7 +5,7 @@
  */
 
 import { createFarmPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unpluginFactory } from './index.ts'
 
 /**
  * Farm plugin

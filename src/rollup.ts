@@ -5,7 +5,7 @@
  */
 
 import { createRollupPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unpluginFactory } from './index.ts'
 
 /**
  * Rollup plugin

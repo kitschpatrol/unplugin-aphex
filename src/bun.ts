@@ -6,8 +6,8 @@
 
 import type { UnpluginInstance } from 'unplugin'
 import { createBunPlugin } from 'unplugin'
-import type { Options } from './core/options'
-import { unpluginFactory } from './index'
+import type { Options } from './core/options.ts'
+import { unpluginFactory } from './index.ts'
 
 /**
  * Bun plugin

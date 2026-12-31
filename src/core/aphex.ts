@@ -14,8 +14,8 @@ import { lookup } from 'mrmime'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import pLimit from 'p-limit'
-import type { Options, ResolvedOptions as ResolvedPluginOptions } from './options'
-import { resolveOptions } from './options'
+import type { Options, ResolvedOptions as ResolvedPluginOptions } from './options.ts'
+import { resolveOptions } from './options.ts'
 
 export type AphexImageResultMetadata = {
 	format: ImageMimeType

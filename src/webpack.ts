@@ -5,7 +5,7 @@
  */
 
 import { createWebpackPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unpluginFactory } from './index.ts'
 
 // @case-police-ignore webpack
 

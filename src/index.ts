@@ -1,7 +1,7 @@
 import type { UnpluginFactory } from 'unplugin'
 import { createUnplugin } from 'unplugin'
-import type { Options } from './core/options'
-import { AphexExport } from './core/aphex'
+import type { Options } from './core/options.ts'
+import { AphexExport } from './core/aphex.ts'
 
 const PLUGIN_NAME = 'unplugin-aphex'
 const VIRTUAL_PREFIX = '\0aphex:'

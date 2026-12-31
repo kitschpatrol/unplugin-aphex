@@ -5,10 +5,10 @@ import path from 'node:path'
 import { runInNewContext } from 'node:vm'
 import { rollup } from 'rollup'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { AphexImageResultMetadata, Options } from '../src/api'
-import esbuildPlugin from '../src/esbuild'
-import rollupPlugin from '../src/rollup'
-import rsbuildPlugin from '../src/rsbuild'
+import type { AphexImageResultMetadata, Options } from '../src/api.ts'
+import esbuildPlugin from '../src/esbuild.ts'
+import rollupPlugin from '../src/rollup.ts'
+import rsbuildPlugin from '../src/rsbuild.ts'
 
 // Seeding the cache avoids Photos.app, because 'aggressive' mode never re-validates a hit.
 const testDirectory = path.resolve('node_modules/.cache/aphex-test-bundlers')

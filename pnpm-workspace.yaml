@@ -1,20 +1,19 @@
 ignoreWorkspaceRootCheck: true
 minimumReleaseAgeExclude:
-  - '@kitschpatrol/aphex@0.3.0'
+  - '@kitschpatrol/aphex@0.3.1'
+overrides:
+  # Remove once the installed version declares ESLint 10 support.
+  # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
+  # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
+  eslint-plugin-jsx-a11y@6>eslint:peer: ^10.0.0
 packages:
   - '.'
   - playground
-peerDependencyRules:
-  allowedVersions:
-    # Remove once the installed version declares ESLint 10 support.
-    # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
-    # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
-    eslint-plugin-jsx-a11y@6>eslint: ^10.0.0
 permissions:
   '@kitschpatrol/shared-config':
     skills: true
   core-js:
-    build: true
+    build: false
   esbuild:
     build: true
   tsdown:

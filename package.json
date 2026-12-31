@@ -73,37 +73,37 @@
 		"test": "vitest run"
 	},
 	"dependencies": {
-		"@kitschpatrol/aphex": "^0.3.0",
+		"@kitschpatrol/aphex": "^0.3.1",
 		"@types/node": "~24.13.6",
 		"defu": "^6.1.7",
-		"image-size": "^2.3.0",
-		"lognow": "^0.8.10",
+		"image-size": "^2.4.0",
+		"lognow": "^0.9.1",
 		"mrmime": "^2.0.1",
 		"p-limit": "^7.3.3",
-		"type-fest": "^5.10.0",
-		"unplugin": "^3.7.0",
+		"type-fest": "^6.0.3",
+		"unplugin": "^3.8.0",
 		"unplugin-utils": "^0.3.2"
 	},
 	"devDependencies": {
-		"@farmfe/core": ">=2.0.1",
-		"@kitschpatrol/chagent": "^0.9.0",
-		"@kitschpatrol/shared-config": "^8.15.0",
+		"@farmfe/core": ">=2.0.2",
+		"@kitschpatrol/chagent": "^0.11.0",
+		"@kitschpatrol/shared-config": "^8.16.0",
 		"@nuxt/kit": "^4.7.1",
 		"@nuxt/schema": "^4.7.1",
-		"@rspack/core": "^2.3.5",
+		"@rspack/core": "^2.4.0",
 		"@vitest/browser-playwright": "^5.1.2",
 		"bumpp": "^12.3.0",
 		"esbuild": "*",
-		"playwright": "^1.65.2",
+		"playwright": "^1.66.1",
 		"poptab": "^1.2.4",
-		"rolldown": "^1.4.0",
-		"rollup": "^4.69.3",
+		"rolldown": "^1.6.0",
+		"rollup": "^4.71.1",
 		"shx": "^0.4.0",
-		"tsdown": "^0.23.8",
+		"tsdown": "^0.23.13",
 		"typescript": "~6.0.3",
-		"vite": "^8.4.1",
+		"vite": "^8.4.6",
 		"vitest": "^5.1.2",
-		"webpack": "^5.113.0"
+		"webpack": "^5.114.5"
 	},
 	"peerDependencies": {
 		"@farmfe/core": ">=1",
@@ -145,7 +145,7 @@
 			"optional": true
 		}
 	},
-	"packageManager": "pnpm@12.26.0",
+	"packageManager": "pnpm@12.31.0",
 	"engines": {
 		"node": "^24.16.0 || >=26.3.0"
 	},

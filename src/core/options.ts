@@ -17,8 +17,8 @@ export type Options = {
 	 *   existing image in the `cacheDirectory` appears unchanged from the source
 	 *   in Photos.app. This will be slow!
 	 * - 'enabled': Use the cached image, but check for changes in Photos.app.
-	 * - 'aggressive': Use the first cached image forever (Fastest, may be outdated,
-	 *   suitable for development.)
+	 * - 'aggressive': Use the first cached image forever (Fastest, may be
+	 *   outdated, suitable for development.)
 	 *
 	 * @default 'enabled'
 	 */

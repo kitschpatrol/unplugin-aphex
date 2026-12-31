@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-31
 
 ### Added
 
@@ -26,9 +26,26 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 - Fix webpack builds ignoring cached photos when resolving imports before the cache finishes loading.
 - Fix builds never exiting when `interactiveSession` is enabled in bundlers other than Vite, Rollup, and Rolldown.
 
+### Documentation
+
+- Expand the esbuild example to show how to enable bundling, set entry and output paths, and configure a file loader for each imported image format.
+- Add configuration examples for Rsbuild, Bun, and Astro. Explain why `returnMetadata` should stay disabled when using Astro's `<Image />` component.
+- Clarify that `AphexExport.initialize()` must be called before `exportPhoto()`, which now waits for initialization to finish.
+
 ### Maintenance
 
 - Update runtime dependencies, including Aphex `^0.3.2` and Unplugin `^3.8.0`.
+- Add shared tests for image and metadata imports in esbuild, Rollup, Rsbuild, and webpack. Run them in CI using cached photos without a Photos.app library.
+- Add an Astro integration test to CI that checks the generated image metadata and the contents of the emitted image.
+- Add file extensions to relative imports so Vite's native config loader can load `vitest.config.ts`. Enforce extensions with ESLint while exempting `~aphex/` imports.
+- Configure tsdown to fail the build if it bundles a dependency.
+- Update the bundler, Playwright, tsdown, Chagent, and shared configuration development dependencies.
+- Update to pnpm 12.31.0. Move dependency build approvals to `allowBuilds`, allow esbuild builds, disable `core-js` builds, and limit release-age exemptions to Aphex 0.3.2.
+- Add pnpm overrides to remove Farm 2's unused Vite 5 dependency and avoid vulnerable transitive development dependencies, including `minimatch`, `domutils`, and `css-what`.
+- Move the ESLint 10 peer dependency exception for `eslint-plugin-jsx-a11y` to a pnpm override and remove the local changelog exclusions from ESLint and CSpell.
+- Use `git merge-base --is-ancestor` to verify release tags against the default branch and update the GitHub release notes action to v3.0.1.
+- Fetch the full Git history for scheduled dependency updates.
+- Ignore local Cloudflare, Netlify, and Wrangler directories in Git.
 
 ## [0.4.0] - 2026-12-04
 
@@ -222,4 +239,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [0.2.5]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.4...v0.2.5
 [0.3.0]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.2.5...v0.3.0
 [0.4.0]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.3.0...v0.4.0
-[Unreleased]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.4.0...HEAD
+[0.5.0]: https://github.com/kitschpatrol/unplugin-aphex/compare/v0.4.0...v0.5.0

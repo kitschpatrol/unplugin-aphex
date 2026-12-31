@@ -124,6 +124,11 @@ import Aphex from '@kitschpatrol/unplugin-aphex/esbuild'
 import { build } from 'esbuild'
 
 build({
+  bundle: true,
+  entryPoints: ['src/main.ts'],
+  // Set a loader for each image format you import
+  loader: { '.jpeg': 'file', '.png': 'file' },
+  outdir: 'dist',
   plugins: [Aphex()],
 })
 ```

@@ -3,10 +3,18 @@ import { createUnplugin } from 'unplugin'
 import type { Options } from './core/options'
 import { AphexExport } from './core/aphex'
 
+const PLUGIN_NAME = 'unplugin-aphex'
 const VIRTUAL_PREFIX = '\0aphex:'
 
-export const unpluginFactory: UnpluginFactory<Options | undefined> = (options) => {
+export const unpluginFactory: UnpluginFactory<Options | undefined> = (options, meta) => {
 	const aphexExport = new AphexExport(options)
+
+	async function resolvePhoto(id: string): Promise<string> {
+		const result = await aphexExport.exportPhoto(id)
+		return typeof result === 'string'
+			? aphexExport.resolveFromCache(result)
+			: `${VIRTUAL_PREFIX}${id}`
+	}
 
 	return {
 		async buildEnd() {
@@ -20,6 +28,25 @@ export const unpluginFactory: UnpluginFactory<Options | undefined> = (options) =
 			await aphexExport.close()
 		},
 		enforce: 'pre',
+		esbuild: {
+			// Unplugin's esbuild adapter puts every resolved path in the plugin's own
+			// namespace, where esbuild can't read images from disk. Resolve here
+			// instead, so that only metadata modules use that namespace.
+			setup(build) {
+				// eslint-disable-next-line require-unicode-regexp -- esbuild compiles filters in Go, which rejects the `v` flag
+				const filter = new RegExp(aphexExport.identifierPattern.source)
+				build.onResolve({ filter }, async ({ path: id }) => {
+					if (build.initialOptions.external?.includes(id)) {
+						return
+					}
+
+					const resolved = await resolvePhoto(id)
+					return resolved.startsWith(VIRTUAL_PREFIX)
+						? { namespace: PLUGIN_NAME, path: resolved }
+						: { path: resolved }
+				})
+			},
+		},
 		load: {
 			filter: {
 				id: new RegExp(`^${VIRTUAL_PREFIX}`, 'v'),
@@ -36,18 +63,16 @@ export const unpluginFactory: UnpluginFactory<Options | undefined> = (options) =
 				return `export default ${JSON.stringify(result)}`
 			},
 		},
-		name: 'unplugin-aphex',
-		resolveId: {
-			filter: {
-				id: aphexExport.identifierPattern,
-			},
-			async handler(id) {
-				const result = await aphexExport.exportPhoto(id)
-				return typeof result === 'string'
-					? aphexExport.resolveFromCache(result)
-					: `${VIRTUAL_PREFIX}${id}`
-			},
-		},
+		name: PLUGIN_NAME,
+		resolveId:
+			meta.framework === 'esbuild'
+				? undefined
+				: {
+						filter: {
+							id: aphexExport.identifierPattern,
+						},
+						handler: resolvePhoto,
+					},
 		// Production-only: dev's `pathsSeen` is incomplete (depends on which
 		// routes the user actually visits), so pruning there would delete
 		// cache entries for unvisited pages.

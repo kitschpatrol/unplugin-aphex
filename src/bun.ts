@@ -22,3 +22,4 @@ const plugin: UnpluginInstance<Options | undefined>['bun'] =
 	/* #__PURE__ */ createBunPlugin(unpluginFactory)
 
 export default plugin
+export { plugin as 'module.exports' }

@@ -32,3 +32,5 @@ export default function aphex(options?: Options): AstroIntegration {
 		name: '@kitschpatrol/unplugin-aphex',
 	}
 }
+
+export { aphex as 'module.exports' }

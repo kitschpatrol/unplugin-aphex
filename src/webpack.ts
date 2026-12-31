@@ -23,3 +23,4 @@ import { unpluginFactory } from './index'
 const plugin = /* #__PURE__ */ createWebpackPlugin(unpluginFactory)
 
 export default plugin
+export { plugin as 'module.exports' }

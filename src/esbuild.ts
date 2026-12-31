@@ -21,3 +21,4 @@ import { unpluginFactory } from './index'
 const plugin = /* #__PURE__ */ createEsbuildPlugin(unpluginFactory)
 
 export default plugin
+export { plugin as 'module.exports' }

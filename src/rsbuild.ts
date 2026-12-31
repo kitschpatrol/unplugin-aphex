@@ -21,3 +21,4 @@ import { unpluginFactory } from './index'
 const plugin = /* #__PURE__ */ createRsbuildPlugin(unpluginFactory)
 
 export default plugin
+export { plugin as 'module.exports' }
